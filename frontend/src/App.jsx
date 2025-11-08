@@ -1,31 +1,37 @@
-import React, { useState } from "react";
-import { fetchGroupData } from "./api/fetchData";
+import React, { useEffect, useState } from "react";
+import { fetchGroups, fetchGroupData } from "./api/fetchData";
 import GroupButtons from "./components/GroupButtons";
 import JsonViewer from "./components/JsonViewer";
 
-function App() {
-  const [data, setData] = useState(null);
+export default function App() {
+  const [groups, setGroups] = useState([]);
+  const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  // Define groups (keep this in sync with backend s3Paths.js)
-  const groups = [
-    { name: "adPlacementQuality", label: "Ad Placement Quality", fileCount: 5 },
-    { name: "brandOverview", label: "Brand Overview", fileCount: 5 },
-    // add more groups here later
-  ];
-
-  const handleSelect = async (group) => {
+  useEffect(() => {
+    async function loadGroups() {
+      try {
+        const groupList = await fetchGroups();
+        setGroups(groupList);
+      } catch (err) {
+        console.error("❌ Error fetching groups:", err);
+      }
+    }
+    loadGroups();
+  }, []);
+  const handleSelect = async (groupName) => {
     setLoading(true);
-    setData(null);
+    setData([]);
     try {
-      const results = await fetchGroupData(group.name, group.fileCount);
+      const results = await fetchGroupData(groupName); // now returns all files
       setData(results);
     } catch (err) {
-      console.error("❌ Error:", err);
+      console.error("❌ Error fetching group data:", err);
     } finally {
       setLoading(false);
     }
   };
+  
 
   return (
     <div style={{ padding: "2rem", textAlign: "center" }}>
@@ -35,5 +41,3 @@ function App() {
     </div>
   );
 }
-
-export default App;

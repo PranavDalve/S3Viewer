@@ -1,24 +1,21 @@
 import express from "express";
+import cors from "cors";
 import s3Routes from "./src/routes/s3Routes.js";
-import cors from 'cors'
+import groupsRoutes from "./src/routes/groups.js";
 
 const app = express();
 const PORT = 4000;
 
 app.use(cors());
-// Middleware
 app.use(express.json());
 
-// ✅ Root route for testing
-app.get("/", (req, res) => {
-  res.send("Server running 🚀");
-});
-
-// ✅ Mount routes
+// Register routes
 app.use("/api/s3", s3Routes);
+app.use("/api/groups", groupsRoutes);
 
-// ✅ Start server
+app.get("/", (req, res) => res.send("Server running 🚀"));
+
 app.listen(PORT, () => {
-  console.log(`✅ Server running on http://localhost:${PORT}`);
-  console.log("✅ Routes registered: /api/s3/:group/:index");
+  console.log(`✅ Server running on port ${PORT}`);
+  console.log("✅ Routes registered: /api/s3 and /api/groups");
 });

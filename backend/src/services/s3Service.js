@@ -10,17 +10,12 @@ const streamToString = (stream) =>
   });
 
 export async function fetchJSONFromS3(fileKey) {
-  try {
-    const command = new GetObjectCommand({
-      Bucket: process.env.AWS_S3_BUCKET,
-      Key: fileKey,
-    });
+  const command = new GetObjectCommand({
+    Bucket: process.env.AWS_S3_BUCKET,
+    Key: fileKey,
+  });
 
-    const response = await s3.send(command);
-    const bodyContents = await streamToString(response.Body);
-    return JSON.parse(bodyContents);
-  } catch (err) {
-    console.error("❌ Error fetching JSON from S3:", err);
-    throw err;
-  }
+  const response = await s3.send(command);
+  const bodyContents = await streamToString(response.Body);
+  return JSON.parse(bodyContents);
 }

@@ -1,9 +1,9 @@
 import express from "express";
-import { getFileFromS3 } from "../controllers/s3Controller.js";
+import { getFilesFromGroup } from "../controllers/s3Controller.js";
 
 const router = express.Router();
 
-// Dynamic route
-router.get("/:group/:index", getFileFromS3);
+// return all files in a group
+router.get("/:group", getFilesFromGroup);
 
 export default router;
